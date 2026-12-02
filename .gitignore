@@ -1,0 +1,16 @@
+*.rpyc
+*.rpymc
+*.rpyb
+game/cache/
+game/saves/
+game/tl/None/
+*.bak
+*~
+traceback.txt
+errors.txt
+log.txt
+tmp/
+.vscode/
+.DS_Store
+Thumbs.db
+*.kra~

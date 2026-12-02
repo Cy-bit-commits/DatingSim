@@ -1,0 +1,161 @@
+================================================================================
+REN'PY FARMING & DATING SIMULATOR: COMPLETE PROJECT BLUEPRINT & GUIDELINE
+================================================================================
+
+1. WHAT WE ARE GOING TO DO (PROJECT OVERVIEW)
+--------------------------------------------------------------------------------
+We are building a hybrid Farming Management and Visual Novel Dating Simulator in 
+Ren'Py (Python). Inspired by Stardew Valley, the game connects daily resource 
+management with relationship building through a single core gameplay loop:
+
+  [FARM] Spend Energy to till, plant, water, and harvest crops.
+     |
+     v
+  [ECONOMY] Sell crops for Gold to buy rare seeds, upgrades, or gifts at the Shop.
+     |
+     v
+  [EXPLORE & ROMANCE] Navigate rooms at home or visit town hubs to chat and give 
+                      personalized gifts (Loved/Liked/Disliked) to love interests.
+     |
+     v
+  [PROGRESSION] Raising Affection unlocks Visual Novel Heart Events, new 
+                dialogue pools, and multiple story endings.
+
+
+2. CORE TECHNICAL RECOMMENDATIONS (BEFORE CODING)
+--------------------------------------------------------------------------------
+A. Point-and-Click Screens Over Top-Down Walking
+   - Ren'Py is optimized for 2D screens, menus, and dialogue—not tilemap physics 
+     or real-time walking. 
+   - Solution: Replace walking with clickable Town Map hubs and interactive 
+     point-and-click room navigation (clicking highlighted doors and hallways).
+
+B. Resolution & Art Pipeline Standards
+   - Game Base Resolution: 1920x1080 (16:9). Ren'Py automatically scales this 
+     up or down to fit any player's monitor.
+   - Character Sprites: Draw on an 800x1080 canvas in Krita (or scale tall 
+     sprites down to ~1000px height). Always hide the background layer and 
+     export as transparent .PNG files (never .JPG or .KRA).
+   - File Naming Rule: Always use lowercase and spaces for character tags and 
+     expressions (e.g., "elena summeruni frown blush.png"). This lets Ren'Py 
+     swap expressions automatically without hiding the previous sprite.
+
+C. Save & Rollback Safety (default vs. define)
+   - Use `define` for constants that never change (Characters, static item prices, 
+     room coordinates).
+   - Use `default` for every variable that changes during play (day, gold, 
+     energy, inventory, affection, farm_plots, at_home). Never initialize 
+     changing variables with `$` at the start of a script, or Ren'Py's Save/Load 
+     and Rollback systems will break.
+
+D. Separate Data Logic from UI Screens
+   - Keep all math (crop growth, energy deduction, gift points) inside pure 
+     Python functions (`init python:` in `systems.rpy`).
+   - Use Ren'Py Screen Language (`screens_*.rpy`) strictly to display data and 
+     trigger those Python functions.
+
+
+3. PROJECT FOLDER & FILE ARCHITECTURE
+--------------------------------------------------------------------------------
+Organize your project inside the `game/` directory so each system has its own 
+clean, easy-to-debug file:
+
+game/
+├── audio/
+│   ├── bgm/                  # Background music (bgm_farm.ogg, bgm_town.ogg)
+│   └── sfx/                  # Sound effects (sfx_water.ogg, sfx_coin.ogg)
+├── images/
+│   ├── bg/                   # Backgrounds (1920x1080 .png or .jpg)
+│   │                         # e.g., outside1.jpg, entrance.jpg, hallway.jpg,
+│   │                         # lounge.jpg, kitchen.jpg, bg farm.png, bg shop.png
+│   ├── sprites/              # Transparent character PNGs
+│   │                         # e.g., elena summeruni frown blush.png
+│   └── ui/                   # Crop icons, plot tiles, tool icons
+├── script.rpy                # Entry point (label start) and main day loop
+├── definitions.rpy           # Characters, transforms, static databases, defaults
+├── systems.rpy               # Python classes (FarmPlot) & logic (advance_day)
+├── navigation.rpy            # Point-and-click indoor room & door navigation
+├── screens_hub.rpy           # Top HUD bar, Town/Home Map, Shop, Gift modal
+├── screens_farm.rpy          # 3x3 interactive Farm Grid & tool selector
+└── events_romance.rpy        # Visual novel cutscenes & Heart Events
+
+
+4. SYSTEM-BY-SYSTEM BLUEPRINT & EXPLANATION
+--------------------------------------------------------------------------------
+A. Time, Energy, & Daily Reset (`systems.rpy`)
+   - Tracks `day` (1–14 per season), `season` (Spring, Summer, Fall, Winter), 
+     and `energy` (e.g., 100/100).
+   - Sleeping runs `advance_day()`: increments the day, resets energy to full, 
+     resets daily `talked_today` and `gifted_today` flags, sets `at_home = True`, 
+     and grows any watered crops overnight.
+
+B. Location & Point-and-Click Room Navigation (`navigation.rpy`)
+   - Uses an `at_home` boolean flag to control available actions.
+   - When `at_home == True`, the player can click "Explore Inside House" to 
+     enter `screen room_navigation()`.
+   - Rooms are stored in a `ROOMS` dictionary using percentage-based coordinates 
+     `(xpos, ypos, xsize, ysize)` from 0.0 to 1.0 so door and hallway hotspots 
+     align accurately on any screen size and highlight on mouse hover.
+
+C. Inventory & Economy (`definitions.rpy` & `screens_hub.rpy`)
+   - `ITEMS` dictionary stores static data: display name, buy price, sell price, 
+     days to grow, and harvested crop ID.
+   - `inventory` is a `default` dictionary mapping item IDs to quantities 
+     (e.g., `{"turnip_seed": 4, "turnip": 1}`).
+   - The General Store screen reads `ITEMS` to let players buy seeds/gifts and 
+     sell harvested crops for Gold.
+
+D. The 3x3 Interactive Farm Grid (`systems.rpy` & `screens_farm.rpy`)
+   - Keep the farm compact (3x3 = 9 plots) so mouse clicking remains fun rather 
+     than tedious.
+   - Each plot is a `FarmPlot` Python object tracking `state` ("untilled", 
+     "tilled", "planted"), `crop_id`, `days_grown`, and `is_watered`.
+   - Clicking a plot spends Energy based on the active tool (Hoe, Seed, Watering 
+     Can, or Harvest).
+
+E. Romance, Gifting, & Heart Events (`events_romance.rpy`)
+   - Each love interest has `affection` points and lists of `loved_gifts` (+15), 
+     `liked_gifts` (+5), and `disliked_gifts` (-5).
+   - Entering a room or town square checks affection thresholds and a 
+     `seen_events` set. When a threshold is met (e.g., `affection["elena"] >= 30`), 
+     a full Visual Novel cutscene triggers with branching dialogue choices.
+
+
+5. STEP-BY-STEP DEVELOPMENT ROADMAP (START TO FINISH)
+--------------------------------------------------------------------------------
+PHASE 1: Core Skeleton & HUD (Completed/In Progress)
+  [x] Set project resolution to 1920x1080.
+  [x] Create `definitions.rpy`, `systems.rpy`, `screens_hub.rpy`, and `script.rpy`.
+  [x] Implement top HUD bar (Day, Season, Gold, Energy, Affection) and Sleep loop.
+
+PHASE 2: Character Sprites & Point-and-Click Navigation (Current Stage)
+  [x] Export character sprites as transparent PNGs with lowercase space-separated 
+      names and apply `char_fit` scaling transforms.
+  [x] Build `navigation.rpy` with hover-highlighted doors and hallways for all 
+      interior rooms, gated behind `at_home == True`.
+  [ ] Add 3–5 basic expressions for each love interest (neutral, happy, sad, 
+      angry, blush).
+
+PHASE 3: Economy & Inventory Expansion
+  [ ] Expand `ITEMS` with multiple seasonal seeds (Turnip, Strawberry, Pumpkin) 
+      and non-farm gifts (Bouquet, Coffee, Book).
+  [ ] Add a "Sell Crops" tab to `shop_screen` so harvested produce converts to Gold.
+
+PHASE 4: The 3x3 Interactive Farm Grid
+  [ ] Implement the `FarmPlot` Python class in `systems.rpy`.
+  [ ] Create `screens_farm.rpy` with a 3x3 grid of clickable plot buttons, tool 
+      selection, and overnight growth logic inside `advance_day()`.
+
+PHASE 5: Romance Cutscenes & Progression
+  [ ] Write Heart Event visual novel scenes in `events_romance.rpy` triggered at 
+      30, 60, and 100 Affection.
+  [ ] Spawn characters dynamically inside specific house rooms or town locations 
+      based on the time/day.
+
+PHASE 6: Audio, UI Polish, & Testing
+  [ ] Add background music (`play music`) and sound effects (`play sound`) for 
+      watering, buying, door transitions, and heart gains.
+  [ ] Customize dialogue boxes and fonts in `gui.rpy`.
+  [ ] Run "Check Script (Lint)" in the Ren'Py Launcher and playtest all routes 
+      to verify there are no missing images or softlocks.
+================================================================================
