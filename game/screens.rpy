@@ -135,7 +135,7 @@ style window:
     yalign gui.textbox_yalign
     ysize gui.textbox_height
 
-    background Image("gui/textbox.png", xalign=0.5, yalign=1.0)
+    background Image("gui/notebook/dialogue_panel.png", xalign=0.5, yalign=1.0)
 
 style namebox:
     xpos gui.name_xpos
@@ -144,7 +144,7 @@ style namebox:
     ypos gui.name_ypos
     ysize gui.namebox_height
 
-    background Frame("gui/namebox.png", gui.namebox_borders, tile=gui.namebox_tile, xalign=gui.name_xalign)
+    background Frame("gui/notebook/name_panel.png", gui.namebox_borders, tile=gui.namebox_tile, xalign=gui.name_xalign)
     padding gui.namebox_borders.padding
 
 style say_label:
@@ -158,6 +158,7 @@ style say_dialogue:
     xpos gui.dialogue_xpos
     xsize gui.dialogue_width
     ypos gui.dialogue_ypos
+    color "#342f36"
 
     adjust_spacing False
 
@@ -218,16 +219,25 @@ style choice_button_text is button_text
 
 style choice_vbox:
     xalign 0.5
-    ypos 405
-    yanchor 0.5
+    ypos 54
+    yanchor 0.0
 
     spacing gui.choice_spacing
 
 style choice_button is default:
-    properties gui.button_properties("choice_button")
+    xsize gui.choice_button_width
+    ysize gui.choice_button_height
+    background Frame("gui/notebook/choice_panel.png", gui.choice_button_borders)
+    hover_background Frame("gui/notebook/choice_hover.png", gui.choice_button_borders)
+    insensitive_background Frame("gui/notebook/choice_panel.png", gui.choice_button_borders)
 
 style choice_button_text is default:
     properties gui.text_properties("choice_button")
+    color "#342f36"
+    hover_color "#342f36"
+    bold True
+    xalign 0.5
+    textalign 0.5
 
 
 ## Quick Menu screen ###########################################################
@@ -308,7 +318,7 @@ screen navigation():
 
         textbutton _("Load") action ShowMenu("load")
 
-        textbutton _("Preferences") action ShowMenu("preferences")
+        textbutton _("Config") action ShowMenu("preferences")
 
         if _in_replay:
 
@@ -331,16 +341,32 @@ screen navigation():
             ## Web.
             textbutton _("Quit") action Quit(confirm=not main_menu)
 
+        if not main_menu:
+            textbutton _("Return") action Return()
+
 
 style navigation_button is gui_button
 style navigation_button_text is gui_button_text
 
 style navigation_button:
     size_group "navigation"
-    properties gui.button_properties("navigation_button")
+    xsize 610
+    ysize 86
+    background Frame("gui/notebook/button_blue.png", Borders(32, 32, 32, 32))
+    hover_background Frame("gui/notebook/button_pink.png", Borders(32, 32, 32, 32))
+    selected_background Frame("gui/notebook/button_pink.png", Borders(32, 32, 32, 32))
+    insensitive_background Frame("gui/notebook/button_blue.png", Borders(32, 32, 32, 32))
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
+    size 39
+    color "#fffefa"
+    hover_color "#342f36"
+    selected_color "#342f36"
+    insensitive_color "#625a6380"
+    bold True
+    xalign 0.5
+    textalign 0.5
 
 
 ## Main Menu screen ############################################################
@@ -383,17 +409,16 @@ style main_menu_title is main_menu_text
 style main_menu_version is main_menu_text
 
 style main_menu_frame:
-    xsize 420
+    xsize 820
     yfill True
-
-    background "gui/overlay/main_menu.png"
+    background None
 
 style main_menu_vbox:
-    xalign 1.0
-    xoffset -30
-    xmaximum 1200
+    xalign 0.72
+    xoffset 0
+    xmaximum 700
     yalign 1.0
-    yoffset -30
+    yoffset -90
 
 style main_menu_text:
     properties gui.text_properties("main_menu", accent=True)
@@ -474,11 +499,6 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
     use navigation
 
-    textbutton _("Return"):
-        style "return_button"
-
-        action Return()
-
     label title
 
     if main_menu:
@@ -499,22 +519,28 @@ style return_button is navigation_button
 style return_button_text is navigation_button_text
 
 style game_menu_outer_frame:
-    bottom_padding 45
-    top_padding 180
-
-    background "gui/overlay/game_menu.png"
+    xpos 120
+    ypos 45
+    xsize 1680
+    ysize 980
+    background None
 
 style game_menu_navigation_frame:
-    xsize 420
+    xsize 820
     yfill True
+    background None
 
 style game_menu_content_frame:
-    left_margin 60
-    right_margin 30
-    top_margin 15
+    xsize 800
+    yfill True
+    left_margin 75
+    right_margin 15
+    top_margin 135
+    bottom_margin 85
+    background None
 
 style game_menu_viewport:
-    xsize 1380
+    xsize 710
 
 style game_menu_vscrollbar:
     unscrollable gui.unscrollable
@@ -523,12 +549,16 @@ style game_menu_side:
     spacing 15
 
 style game_menu_label:
-    xpos 75
-    ysize 180
+    xpos 1020
+    ypos 65
+    xsize 700
+    ysize 100
 
 style game_menu_label_text:
-    size 75
-    color gui.accent_color
+    size 60
+    color "#342f36"
+    bold True
+    xalign 0.5
     yalign 0.5
 
 style return_button:
@@ -615,7 +645,7 @@ screen file_slots(title):
                 style "page_label"
 
                 key_events True
-                xalign 0.5
+                xalign 0.48
                 action page_name_value.Toggle()
 
                 input:
@@ -626,7 +656,7 @@ screen file_slots(title):
             grid gui.file_slot_cols gui.file_slot_rows:
                 style_prefix "slot"
 
-                xalign 0.5
+                xalign 0.43
                 yalign 0.5
 
                 spacing gui.slot_spacing
@@ -640,7 +670,7 @@ screen file_slots(title):
 
                         has vbox
 
-                        add FileScreenshot(slot) xalign 0.5
+                        add FileScreenshot(slot) xysize (config.thumbnail_width, config.thumbnail_height) xalign 0.5
 
                         text FileTime(slot, format=_("{#file_time}%A, %B %d %Y, %H:%M"), empty=_("empty slot")):
                             style "slot_time_text"
@@ -653,40 +683,32 @@ screen file_slots(title):
             ## Buttons to access other pages.
             vbox:
                 style_prefix "page"
+                xpos 644
+                ypos 18
+                spacing 4
 
-                xalign 0.5
-                yalign 1.0
+                textbutton _("<") action FilePagePrevious()
+                key "save_page_prev" action FilePagePrevious()
 
-                hbox:
-                    xalign 0.5
+                if config.has_autosave:
+                    textbutton _("{#auto_page}A") action FilePage("auto")
 
-                    spacing gui.page_spacing
+                if config.has_quicksave:
+                    textbutton _("{#quick_page}Q") action FilePage("quick")
 
-                    textbutton _("<") action FilePagePrevious()
-                    key "save_page_prev" action FilePagePrevious()
+                for page in range(1, 10):
+                    textbutton "[page]" action FilePage(page)
 
-                    if config.has_autosave:
-                        textbutton _("{#auto_page}A") action FilePage("auto")
-
-                    if config.has_quicksave:
-                        textbutton _("{#quick_page}Q") action FilePage("quick")
-
-                    ## range(1, 10) gives the numbers from 1 to 9.
-                    for page in range(1, 10):
-                        textbutton "[page]" action FilePage(page)
-
-                    textbutton _(">") action FilePageNext()
-                    key "save_page_next" action FilePageNext()
+                textbutton _(">") action FilePageNext()
+                key "save_page_next" action FilePageNext()
 
                 if config.has_sync:
                     if CurrentScreenName() == "save":
                         textbutton _("Upload Sync"):
                             action UploadSync()
-                            xalign 0.5
                     else:
                         textbutton _("Download Sync"):
                             action DownloadSync()
-                            xalign 0.5
 
 
 style page_label is gui_label
@@ -700,9 +722,10 @@ style slot_time_text is slot_button_text
 style slot_name_text is slot_button_text
 
 style page_label:
-    xpadding 75
-    ypadding 5
-    xalign 0.5
+    xpadding 24
+    ypadding 4
+    xalign 0.48
+    ypos -58
 
 style page_label_text:
     textalign 0.5
@@ -710,16 +733,46 @@ style page_label_text:
     hover_color gui.hover_color
 
 style page_button:
-    properties gui.button_properties("page_button")
+    xsize 60
+    ysize 52
+    background Frame("gui/notebook/page_tab.png", Borders(22, 22, 22, 22))
+    hover_background Frame("gui/notebook/page_tab_active.png", Borders(22, 22, 22, 22))
+    selected_background Frame("gui/notebook/page_tab_active.png", Borders(22, 22, 22, 22))
 
 style page_button_text:
     properties gui.text_properties("page_button")
+    size 27
+    color "#fffefa"
+    hover_color "#342f36"
+    selected_color "#342f36"
+    bold True
+    xalign 0.5
+    textalign 0.5
 
 style slot_button:
-    properties gui.button_properties("slot_button")
+    xsize gui.slot_button_width
+    ysize gui.slot_button_height
+    background Frame("gui/notebook/slot_panel.png", gui.slot_button_borders)
+    hover_background Frame("gui/notebook/slot_hover.png", gui.slot_button_borders)
 
 style slot_button_text:
     properties gui.text_properties("slot_button")
+    color "#342f36"
+    hover_color "#4d9fbb"
+    xalign 0.5
+    textalign 0.5
+
+style slot_time_text:
+    size 18
+    color "#625a63"
+    xalign 0.5
+    textalign 0.5
+
+style slot_name_text:
+    size 19
+    color "#342f36"
+    xalign 0.5
+    textalign 0.5
 
 
 ## Preferences screen ##########################################################
@@ -733,7 +786,7 @@ screen preferences():
 
     tag menu
 
-    use game_menu(_("Preferences"), scroll="viewport"):
+    use game_menu(_("Config"), scroll="viewport"):
 
         vbox:
 
@@ -758,7 +811,7 @@ screen preferences():
                 ## Additional vboxes of type "radio_pref" or "check_pref" can be
                 ## added here, to add additional creator-defined preferences.
 
-            null height (4 * gui.pref_spacing)
+            null height (2 * gui.pref_spacing)
 
             hbox:
                 style_prefix "slider"
@@ -837,48 +890,72 @@ style mute_all_button is check_button
 style mute_all_button_text is check_button_text
 
 style pref_label:
-    top_margin gui.pref_spacing
-    bottom_margin 3
+    top_margin 8
+    bottom_margin 6
 
 style pref_label_text:
     yalign 1.0
+    color "#342f36"
+    bold True
 
 style pref_vbox:
-    xsize 338
+    xsize 330
+    spacing 8
 
 style radio_vbox:
-    spacing gui.pref_button_spacing
+    spacing 8
 
 style radio_button:
-    properties gui.button_properties("radio_button")
+    xsize 310
+    ysize 54
+    background Frame("gui/notebook/button_blue.png", Borders(24, 24, 24, 24))
+    hover_background Frame("gui/notebook/button_pink.png", Borders(24, 24, 24, 24))
+    selected_background Frame("gui/notebook/button_pink.png", Borders(24, 24, 24, 24))
     foreground "gui/button/radio_[prefix_]foreground.png"
 
 style radio_button_text:
     properties gui.text_properties("radio_button")
+    size 24
+    color "#fffefa"
+    hover_color "#342f36"
+    selected_color "#342f36"
 
 style check_vbox:
-    spacing gui.pref_button_spacing
+    spacing 8
 
 style check_button:
-    properties gui.button_properties("check_button")
+    xsize 310
+    ysize 54
+    background Frame("gui/notebook/button_blue.png", Borders(24, 24, 24, 24))
+    hover_background Frame("gui/notebook/button_pink.png", Borders(24, 24, 24, 24))
+    selected_background Frame("gui/notebook/button_pink.png", Borders(24, 24, 24, 24))
     foreground "gui/button/check_[prefix_]foreground.png"
 
 style check_button_text:
     properties gui.text_properties("check_button")
+    size 23
+    color "#fffefa"
+    hover_color "#342f36"
+    selected_color "#342f36"
 
 style slider_slider:
-    xsize 525
+    xsize 300
 
 style slider_button:
-    properties gui.button_properties("slider_button")
+    xsize 310
+    ysize 52
+    background Frame("gui/notebook/button_blue.png", Borders(24, 24, 24, 24))
+    hover_background Frame("gui/notebook/button_pink.png", Borders(24, 24, 24, 24))
     yalign 0.5
-    left_margin 15
+    left_margin 8
 
 style slider_button_text:
     properties gui.text_properties("slider_button")
+    size 22
+    color "#342f36"
 
 style slider_vbox:
-    xsize 675
+    xsize 330
 
 
 ## History screen ##############################################################
@@ -1514,7 +1591,7 @@ define bubble.expand_area = {
 
 style pref_vbox:
     variant "medium"
-    xsize 675
+    xsize 330
 
 ## Since a mouse may not be present, we replace the quick menu with a version
 ## that uses fewer and bigger buttons that are easier to touch.
@@ -1537,7 +1614,7 @@ screen quick_menu():
 
 style window:
     variant "small"
-    background "gui/phone/textbox.png"
+    background Image("gui/notebook/dialogue_panel_small.png", xalign=0.5, yalign=1.0)
 
 style radio_button:
     variant "small"
@@ -1553,27 +1630,39 @@ style nvl_window:
 
 style main_menu_frame:
     variant "small"
-    background "gui/phone/overlay/main_menu.png"
+    xsize 820
+    background None
 
 style game_menu_outer_frame:
     variant "small"
-    background "gui/phone/overlay/game_menu.png"
+    xpos 120
+    ypos 45
+    xsize 1680
+    ysize 980
+    background None
 
 style game_menu_navigation_frame:
     variant "small"
-    xsize 510
+    xsize 820
+    background None
 
 style game_menu_content_frame:
     variant "small"
-    top_margin 0
+    xsize 800
+    yfill True
+    left_margin 75
+    right_margin 15
+    top_margin 135
+    bottom_margin 85
+    background None
 
 style game_menu_viewport:
     variant "small"
-    xsize 1305
+    xsize 710
 
 style pref_vbox:
     variant "small"
-    xsize 600
+    xsize 330
 
 style bar:
     variant "small"
@@ -1613,8 +1702,8 @@ style vslider:
 
 style slider_vbox:
     variant "small"
-    xsize None
+    xsize 330
 
 style slider_slider:
     variant "small"
-    xsize 900
+    xsize 300

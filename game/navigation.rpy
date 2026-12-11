@@ -167,6 +167,7 @@ define ROOMS = {
         "bg": "location_it_stairs",
         "exits": [
             {"label": "IT Department Hallway", "target": "hallway_it_department", "rect": right, "type": "hallway"},
+            {"label": "Environmental Science Hallway", "target": "hallway_envisci", "rect": bottom, "type": "hallway"}
         ],
     },
     "hallway_envisci": {

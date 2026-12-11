@@ -47,7 +47,7 @@ transform first_day_right:
 
 label first_day_morning_encounter:
     $ first_day_encounters["morning"] = True
-    scene expression ROOMS[current_room]["bg"] with dissolve
+    scene expression Transform(ROOMS[current_room]["bg"], xysize=(config.screen_width, config.screen_height)) with dissolve
 
     first_day_narrator "BEEP. BEEP. BEEP."
     first_day_narrator "Your fifth alarm finally wins. It's 7:15 AM, and orientation starts at eight."
@@ -69,7 +69,7 @@ label first_day_morning_encounter:
 
 label first_day_kitchen_encounter:
     $ first_day_encounters["kitchen"] = True
-    scene expression ROOMS[current_room]["bg"] with dissolve
+    scene expression Transform(ROOMS[current_room]["bg"], xysize=(config.screen_width, config.screen_height)) with dissolve
 
     first_day_narrator "The kitchen is quiet except for the clock and your stomach. You have a few minutes before you need to leave."
     menu:
@@ -87,7 +87,7 @@ label first_day_kitchen_encounter:
 
 label first_day_lib_encounter:
     $ first_day_encounters["lib"] = True
-    scene expression ROOMS[current_room]["bg"] with dissolve
+    scene expression Transform(ROOMS[current_room]["bg"], xysize=(config.screen_width, config.screen_height)) with dissolve
     show first_day_sprite_lib at first_day_right
 
     first_day_narrator "Someone is standing by the mailbox with a schedule held upside down. They notice you looking and quickly turn it around."
@@ -113,7 +113,7 @@ label first_day_lib_encounter:
 
 label first_day_campus_encounter:
     $ first_day_encounters["campus"] = True
-    scene expression ROOMS[current_room]["bg"] with dissolve
+    scene expression Transform(ROOMS[current_room]["bg"], xysize=(config.screen_width, config.screen_height)) with dissolve
     show first_day_sprite_cyrus at first_day_right
     show first_day_sprite_eileen at first_day_left
 
@@ -149,7 +149,7 @@ label first_day_campus_encounter:
 
 label first_day_homeroom_encounter:
     $ first_day_encounters["homeroom"] = True
-    scene expression ROOMS[current_room]["bg"] with dissolve
+    scene expression Transform(ROOMS[current_room]["bg"], xysize=(config.screen_width, config.screen_height)) with dissolve
 
     first_day_narrator "The classroom wing is closed while a leak is repaired. Ms. Feb has turned this wide hallway into an improvised homeroom, with folding chairs, a whiteboard, and a handwritten CLASS 2-B sign."
     first_day_narrator "It is not a real classroom, but the chairs are dry and the bell has not rung yet."
