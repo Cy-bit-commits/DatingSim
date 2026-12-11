@@ -1,0 +1,341 @@
+================================================================================
+FIRST DAY OF SCHOOL — COMPLETE STORY FLOW & DIALOGUE SCRIPT (DEMO)
+================================================================================
+Genre: Slice-of-Life Romance / Farming Management Sim
+Tone: Relatable, comedic, warm, and character-driven
+
+
+--------------------------------------------------------------------------------
+CAST OF CHARACTERS & ROUTE OVERVIEW
+--------------------------------------------------------------------------------
+1. Lib — The Guarded Neighbor & Classmate
+   - Personality: Composed, proud, slightly tsundere, secretly anxious about 
+     fitting in on the first day.
+   - Route Theme: Pride, vulnerability, and quiet mutual support.
+
+2.  Eileen— The Overwhelmed Gardening Club President
+   - Personality: Earnest, energetic, perpetually covered in potting soil. 
+     Has until Friday to get three club signatures or lose the school greenhouse.
+   - Route Theme: Wholesome teamwork and bringing crops from your home farm to 
+     school.
+
+3. Cyrus — The Street-Smart, Perpetually Broke Desk-Mate
+   - Personality: Laid-back, humorous, always out of lunch money, and quick to 
+     spot business opportunities.
+   - Route Theme: Comedy, hustle, and selling your farm produce at school.
+
+4. MS. Feb — Homeroom Teacher
+   - Personality: Well-meaning, slightly exhausted, and armed with mandatory 
+     first-day icebreakers.
+
+
+--------------------------------------------------------------------------------
+SCENE 1 — LOCATION: PLAYER'S BEDROOM
+--------------------------------------------------------------------------------
+Time: 7:15 AM
+Relatable Problem: Snoozing five alarms and rushing to pack without forgetting 
+                   essentials.
+
+[NARRATION]
+BEEP. BEEP. BEEP.
+You slap your hand across the nightstand, silencing your fifth alarm.
+7:15 AM. Orientation starts at 8:00.
+
+You stare at the ceiling for three full seconds, mentally calculating the 
+absolute bare minimum time it takes to brush your teeth, throw on your uniform, 
+and survive.
+
+Your bedroom floor is a minefield of unpacked boxes from moving in last week. 
+Your school bag sits half-open by the desk. You only have time to double-check 
+one thing before heading downstairs.
+
+[PLAYER CHOICE — MORNING PREPARATION]
+* Choice A: Check your pencil case and grab a spare pen.
+  -> You dig through a box and find two working black pens. Nobody ever brings 
+     a backup on Day 1—future you might thank you for this. (Unlocks the 
+     Spare Pen choice in Scene 5.)
+
+* Choice B: Check your wallet for your Student ID and bus pass.
+  -> Good call. Your temporary Student ID was buried under an old receipt—along 
+     with a crumpled 20g bill you forgot you had. (Gives extra lunch money for 
+     Scene 6.)
+
+* Choice C: Trust your memory and run straight to the kitchen.
+  -> Confidence is half the battle. You sling your bag over one shoulder and 
+     bolt out the door.
+
+
+--------------------------------------------------------------------------------
+SCENE 2 — LOCATION: KITCHEN
+--------------------------------------------------------------------------------
+Time: 7:25 AM
+Relatable Problem: Choosing between eating breakfast for energy or skipping 
+                   food so you aren't late.
+
+[NARRATION]
+The kitchen is quiet, morning sunlight hitting the counter. A single piece of 
+toast sits on a plate next to the toaster.
+
+Your stomach growls loud enough to echo off the fridge. Looking at the clock: 
+7:26 AM. If you sit down to eat, you'll have to sprint the whole way to school.
+
+[PLAYER CHOICE — BREAKFAST DILEMMA]
+* Choice A: Sit down and eat a proper breakfast.
+  -> You scarf down the toast and wash it down with water. You feel energized, 
+     even if your tie is slightly crooked.
+
+* Choice B: Grab an apple to eat while walking.
+  -> You pocket an apple for later and head out the door at a brisk walk. 
+     (Can be eaten at lunch in Scene 6 to save money.)
+
+* Choice C: Skip breakfast completely to make sure you're early.
+  -> Who needs food when you have pure first-day adrenaline? (Spoiler: you 
+     will regret this by 10:30 AM.)
+
+
+--------------------------------------------------------------------------------
+SCENE 3 — LOCATION: FRONT YARD
+--------------------------------------------------------------------------------
+Time: 7:35 AM
+Relatable Problem: Bumping into a neighbor you barely know and realizing you're 
+                   walking the exact same way.
+
+[NARRATION]
+You step out onto the front porch and lock the door behind you. Before you reach 
+the sidewalk, someone stops dead in their tracks near your mailbox.
+
+It's Elena—the girl from two houses down. She's wearing the exact same summer 
+school uniform, clutching her bag strap with white knuckles.
+
+[ELENA]
+"Oh. It's you."
+
+[NARRATION]
+She immediately looks away, adjusting her collar as if she hadn't been standing 
+there checking her watch for the past two minutes.
+
+[ELENA]
+"D-Don't get the wrong idea! I wasn't waiting for you or anything. My shoelace 
+just came untied."
+
+[NARRATION]
+You glance down. Both of her shoes are buckled loafers with no laces.
+
+[PLAYER CHOICE — WALKING TO SCHOOL]
+* Choice A: Play along politely — "Morning, Elena. Mind if we walk together? 
+            I'm still learning the route."
+  -> [ELENA] "Hmph. Well, I suppose it would be pretty embarrassing if my new 
+     neighbor got lost on the very first day. Keep up, okay? I'm not slowing 
+     down for you."
+  -> Despite her words, she matches her pace to yours the entire walk to the 
+     campus gates. (+Elena Route)
+
+* Choice B: Tease her gently — "Nice invisible shoelaces."
+  -> [ELENA] "S-Shut up! You didn't see anything!"
+  -> Her face turns bright red, and she marches three steps ahead of you—though 
+     she slows down at every crosswalk to make sure you're still behind her. 
+     (+Elena Route)
+
+* Choice C: Keep it brief — "Morning. See you in class."
+  -> [ELENA] "Right. See you there."
+  -> You end up walking ten awkward paces apart in total silence, both 
+     pretending to check your phones. (Neutral)
+
+
+--------------------------------------------------------------------------------
+SCENE 4 — LOCATION: SCHOOL HALLWAY
+--------------------------------------------------------------------------------
+Time: 7:52 AM
+Relatable Problem: Every hallway looks identical, everyone already has a friend 
+                   group, and you bump into someone carrying way too much stuff.
+
+[NARRATION]
+The main building is a wall of noise, squeaking sneakers, and upperclassmen who 
+somehow already know where every room is.
+
+You check your schedule slip: Room 2-B. You look left. You look right. Neither 
+sign makes any sense.
+
+Before you can ask anyone, someone rounds the corner at full speed—and 
+collides straight into your shoulder.
+
+THUD.
+Hand-drawn flyers, little paper seed packets, and a clipboard explode across 
+the linoleum floor.
+
+[CHLOE]
+"Aah! I'm so sorry! Watch out—don't step on the chamomile—!"
+
+[NARRATION]
+A girl with dirt smudged on her cheek and a green armband drops to her knees, 
+frantically scooping up paper packets.
+
+[PLAYER CHOICE — THE HALLWAY COLLISION]
+* Choice A: Kneel down and help her gather the flyers and seed packets.
+  -> You gather the scattered packets and hand them back in a neat stack.
+  -> [CHLOE] "You actually saved them! Most people just walk right over them. 
+     I'm Chloe—president of the Gardening Club. Well, 'president' of a club 
+     that needs three more signatures by Friday or the student council turns 
+     our greenhouse into storage."
+  -> [CHLOE] "Here, take these Turnip Seeds as a thank-you! If you ever grow 
+     anything at home, bring it by the courtyard!" (+Chloe Route & Free Seeds)
+
+* Choice B: Help her up and ask for directions to Room 2-B.
+  -> [CHLOE] "Thanks! Room 2-B? Second floor, past the stairwell on the left. 
+     Good luck—Ms. Reyes starts roll call right on the dot!" (Neutral / Mild 
+     +Chloe Route)
+
+
+--------------------------------------------------------------------------------
+SCENE 5 — LOCATION: CLASSROOM 2-B
+--------------------------------------------------------------------------------
+Time: 8:02 AM
+Relatable Problem: The dreaded self-introduction icebreaker, plus forgetting a 
+                   pen during first-day paperwork.
+
+[NARRATION]
+You slip into the only open desk in the second-to-last row just as the bell 
+rings. To your left sits Elena, posture rigid, staring straight ahead. To your 
+right, a guy with messy hair is already slouching so low his chin nearly 
+touches his desk.
+
+[MARCUS]
+"Psst. Hey. New transfer, right? I'm Marcus. Tell me you didn't read the 
+summer reading list either."
+
+[MS. REYES]
+"Alright, everyone, settle down! Welcome to Class 2-B. Before I hand out your 
+homeroom forms, we're going down the rows—name, and one thing you're looking 
+forward to this term."
+
+[NARRATION]
+Your heart drops into your shoes. Mandatory icebreakers. You have roughly 
+twelve seconds to invent a personality.
+
+[PLAYER CHOICE — THE SELF-INTRODUCTION]
+* Choice A: Keep it safe — "Hi, I just moved to town. Looking forward to a 
+            quiet semester."
+  -> A few classmates nod politely. Marcus gives you a silent thumbs-up under 
+     his desk. Crisis averted.
+
+* Choice B: Mention your new house & yard — "I'm fixing up an old garden at my 
+            new place."
+  -> Across the room, Chloe perks up immediately. Next to you, Elena glances 
+     over with a faint, surprised look. (+Chloe & +Elena)
+
+* Choice C: Panic and say "You too" when Ms. Reyes says "Good morning."
+  -> Half the class stifles a laugh. You sink three inches lower into your 
+     chair. You will remember this moment at 2:00 AM for the next five years.
+
+[NARRATION — THE PEN CRISIS]
+Ms. Reyes passes out the emergency contact and club registration forms. 
+Immediately, two whispers erupt on either side of your desk.
+
+[MARCUS]
+"Bro... please tell me you have a pen. I brought a highlighter and a dead 
+Sharpie."
+
+[ELENA]
+"Tch. Why won't this ink flow now of all times..."
+
+[NARRATION]
+Elena shakes her fancy gel pen furiously, refusing to admit she doesn't have a 
+backup.
+
+[BRANCHING OUTCOME BASED ON SCENE 1]
+* IF YOU GRABBED THE SPARE PEN IN SCENE 1 (You only have ONE spare pen):
+  - Option 1: Slide the spare pen quietly onto Elena's desk.
+    -> [ELENA] "...I didn't ask for your help. It's just a temporary clog."
+    -> She takes the pen anyway, muttering a barely audible "Thank you" while 
+       refusing to make eye contact. (+Elena Route)
+  - Option 2: Toss the spare pen to Marcus.
+    -> [MARCUS] "Lifesaver! I owe you one—seriously, name your price at lunch." 
+       (+Marcus Route)
+
+* IF YOU DID NOT GRAB A SPARE PEN IN SCENE 1:
+  -> You check your own bag... and realize you didn't grab a spare pen either. 
+     All three of you end up sharing one stubby wooden pencil. (Shared comic 
+     bonding with both Elena and Marcus.)
+
+
+--------------------------------------------------------------------------------
+SCENE 6 — LOCATION: SCHOOL CAFETERIA
+--------------------------------------------------------------------------------
+Time: 12:15 PM
+Relatable Problem: Overpriced cafeteria food and the high-stakes anxiety of 
+                   figuring out where to sit.
+
+[NARRATION]
+By 12:15 PM, your brain feels like fried static. You join the cafeteria line 
+only to discover the hot lunch special already sold out—and a basic sandwich 
+costs 30g.
+
+[LUNCH FOOD OUTCOME]
+* If you have enough Gold: You can buy the expensive cafeteria sandwich.
+* If you grabbed the Apple in Scene 2: You can eat your apple from home and 
+  save your money.
+* If you are broke: You grab a free cup of water and tighten your belt.
+
+[NARRATION — CHOOSING A LUNCH TABLE]
+Now comes the real test of Day 1: scanning a packed cafeteria for somewhere to 
+sit without looking lost. You spot three familiar faces across the room:
+
+[PLAYER CHOICE — LOCKING IN YOUR DEMO LUNCH ROUTE]
+* Route A: Sit across from Elena, who is eating a neat bento box alone by the 
+           window. (Elena Route)
+  -> [ELENA] "There are fifty other chairs in this room, you know."
+  -> She shifts her bag off the chair beside her anyway.
+  -> [ELENA] "...Fine. Just don't talk with your mouth full. And tell me if 
+     your house's water heater works—ours has been acting up all week."
+  -> For the rest of lunch, the stiff act fades, and she actually gives you 
+     honest advice on surviving Ms. Reyes's pop quizzes.
+
+* Route B: Join Chloe at the corner table, where she's surrounded by 
+           clipboards. (Chloe Route)
+  -> [CHLOE] "Oh! Thank goodness, a friendly face! Look at this—I only have 
+     one signature so far, and it's my own!"
+  -> [CHLOE] "Wait—you mentioned fixing up a garden at home! If you join as 
+     our off-campus grower, we can enter the Harvest Showcase next month!"
+  -> She excitedly sketches out a planting plan on the back of a napkin for 
+     the rest of the break.
+
+* Route C: Slide into Marcus's booth near the vending machines. (Marcus Route)
+  -> [MARCUS] "Now that's what I call good instincts. Listen, I've been doing 
+     the math."
+  -> [MARCUS] "Cafeteria charges 30g for a sad sandwich. If you grow fresh 
+     crops at your place—turnips, strawberries, whatever—I know half the track 
+     team would buy fresh snacks after practice. You grow it, I'll help move 
+     it, and we split the profits. Deal?"
+
+
+--------------------------------------------------------------------------------
+SCENE 7 — LOCATION: SCHOOL COURTYARD (TRANSITION TO HOME & FARMING)
+--------------------------------------------------------------------------------
+Time: 3:45 PM
+Relatable Problem: Day 1 exhaustion and heading home to start your farming life.
+
+[NARRATION]
+3:45 PM. The final bell rings, and the sheer relief of surviving Day 1 hits 
+everyone at once. Before you head back down the street toward home, the person 
+you spent lunch with catches up to you by the front gate.
+
+[ROUTE-SPECIFIC SEND-OFF]
+* If Elena Route:
+  -> [ELENA] "Hey. Don't forget we have math homework already. If you get 
+     stuck... I live two doors down. Not that I'm offering to tutor you!"
+
+* If Chloe Route:
+  -> [CHLOE] "Here—three extra Turnip Seed packets from the club shed! Plant 
+     them tonight and water them every morning!"
+
+* If Marcus Route:
+  -> [MARCUS] "Advance payment from my first pre-order! Go buy some seeds and 
+     let's get this farming empire started."
+
+[NARRATION — HANDOFF TO GAMEPLAY]
+You walk back down the familiar street as the afternoon sun turns gold.
+Day 1 of school is officially behind you—now it's time to step inside your 
+house, check your farm plot, and prepare for tomorrow.
+
+[END OF DEMO OPENING -> ENTERS POINT-AND-CLICK HOME & FARM LOOP]
+================================================================================

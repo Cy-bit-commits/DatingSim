@@ -1,0 +1,342 @@
+Integrating an LLM into Ren'Py allows characters to react dynamically to free-form player input rather than relying solely on pre-written dialogue trees. Because Ren'Py runs on Python, you can achieve this by sending HTTP requests to an LLM API (like OpenAI, Anthropic, or a local Ollama server) during gameplay.
+
+API keys must be entered locally and must never be written into this document or source code.
+
+The runnable implementation for this project is the **Current Project Implementation** section at the end of this guide. Earlier snippets are conceptual examples only; their sample model IDs and code are not the game's configured implementation.
+### Architecture Overview
+
+1. **Player Input:** Use `renpy.input()` to capture free-form text from the player.
+2. **State & Persona Injection:** Combine the character's personality, current affection level, and recent conversation history into a system prompt.
+3. **API Call:** Send a JSON payload to an LLM endpoint using Python's built-in `urllib` or `requests` (requires bundling or using Ren'Py's `renpy.fetch` in newer versions).
+4. **Structured Output (Crucial for Dating Sims):** Instruct the LLM to return only presentation data such as **dialogue** and a permitted **expression**. Ren'Py code—not the AI—must control affection, inventory, and quest progression.
+
+---
+
+### Step-by-Step Implementation in Ren'Py
+
+#### 1. Basic Setup (`script.rpy`)
+
+Ren'Py 8+ includes `renpy.fetch`, which handles asynchronous HTTP requests smoothly without freezing the UI completely, or you can use standard Python `urllib.request` inside a `python` block. Below is a clean, dependency-free implementation using `urllib.request` and `json`.
+
+```python
+init python:
+    import urllib.request
+    import json
+
+    # Configuration (Use a local server like Ollama or a cloud API)
+    API_URL = "https://api.openai.com/v1/chat/completions"
+    API_KEY = "YOUR_API_KEY_HERE" # Never hardcode keys in a public release!
+
+    # Conversation memory
+    chat_history = []
+
+    def get_ai_response(user_message, affection_score):
+        global chat_history
+        
+        # 1. Define the character and enforce JSON output for game mechanics
+        system_prompt = f"""
+        You are Hana, a shy but witty bookstore clerk in a dating sim. 
+        Current affection toward player: {affection_score}/100.
+        Respond to the player in character (keep it under 2 sentences).
+        
+        You MUST respond ONLY in valid JSON with this exact structure:
+        {{
+            "dialogue": "Your spoken response here",
+            "affection_change": 0,
+            "expression": "neutral"
+        }}
+        Valid expressions: "neutral", "happy", "blush", "annoyed".
+        affection_change must be an integer between -5 and +5.
+        """
+
+        # Build message payload
+        messages = [{"role": "system", "content": system_prompt}]
+        messages.extend(chat_history[-6:]) # Keep last 6 messages for short-term memory
+        messages.append({"role": "user", "content": user_message})
+
+        data = {
+            "model": "gpt-4o-mini",
+            "messages": messages,
+            "response_format": {"type": "json_object"} # Forces valid JSON
+        }
+
+        req = urllib.request.Request(
+            API_URL,
+            data=json.dumps(data).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {API_KEY}"
+            }
+        )
+
+        try:
+            with urllib.request.urlopen(req, timeout=10) as response:
+                result = json.loads(response.read().decode("utf-8"))
+                reply_text = result["choices"][0]["message"]["content"]
+                parsed_reply = json.loads(reply_text)
+                
+                # Save to history
+                chat_history.append({"role": "user", "content": user_message})
+                chat_history.append({"role": "assistant", "content": parsed_reply["dialogue"]})
+                
+                return parsed_reply
+        except Exception as e:
+            return {
+                "dialogue": "(She seems lost in thought and didn't quite hear you.)",
+                "affection_change": 0,
+                "expression": "neutral"
+            }
+
+```
+
+#### 2. Connecting to Ren'Py Dialogue & Sprites
+
+In your main script, call the Python function, update the character's expression, adjust their affection variable, and display the text.
+
+```renpy
+define h = Character("Hana")
+default hana_affection = 20
+
+label start:
+    scene bg bookstore
+    show hana neutral
+
+    h "Welcome to the shop. Looking for anything in particular?"
+
+    label chat_loop:
+        # Get free-form text from the player
+        $ player_input = renpy.input("What do you say to Hana?", length=150)
+        $ player_input = player_input.strip()
+
+        if player_input.lower() in ["bye", "goodbye", "leave"]:
+            jump end_chat
+
+        # Show a thinking indicator while waiting for the API
+        show hana neutral
+        "Hana thinks for a moment..."
+
+        # Fetch AI response
+        $ ai_data = get_ai_response(player_input, hana_affection)
+
+        # Apply game state changes
+        $ hana_affection += ai_data["affection_change"]
+        $ current_expr = ai_data["expression"]
+
+        # Dynamically change sprite expression
+        if current_expr == "happy":
+            show hana happy
+        elif current_expr == "blush":
+            show hana blush
+        elif current_expr == "annoyed":
+            show hana annoyed
+        else:
+            show hana neutral
+
+        # Speak the generated line
+        $ response_line = ai_data["dialogue"]
+        h "[response_line]"
+
+        # Check if affection hit a milestone to trigger a scripted event
+        if hana_affection >= 50:
+            jump hana_confession_scene
+
+        jump chat_loop
+
+label end_chat:
+    h "See you around!"
+    return
+
+```
+
+---
+
+### Key Challenges & How to Solve Them
+
+* **API Costs & Security (If Distributing):** If you ship a game with your own OpenAI/Anthropic API key inside the code, players can extract it and drain your balance.
+* *Solutions:* Either require players to paste their own API key in the game's Settings menu, route requests through your own backend server with rate-limiting, or integrate **Ollama** (`http://localhost:11434/v1/chat/completions`) so players can run free local models (like Llama 3 or Mistral) on their own PCs.
+
+
+* **UI Freezing During API Calls:** `urllib.request.urlopen` blocks the main thread, meaning animations and music might stutter for 1–2 seconds while waiting for the LLM.
+* *Solution:* Use Python's `threading` module or Ren'Py's built-in `renpy.invoke_in_thread` alongside `renpy.pause` to keep the UI responsive while waiting for the network response.
+
+
+* **Plot Derailment:** Pure AI conversations lack narrative pacing.
+* *Solution:* Use a **hybrid approach**. Keep major story beats, dates, and endings hard-coded in Ren'Py, and use the LLM strictly for "hangout" or "free-talk" segments that feed points into the main affection variable to unlock the next scripted chapter.
+
+To use **Google AI Studio** with Ren'Py, you can use the official Gemini REST API endpoint directly with Python's built-in `urllib` library—meaning you don't need to bundle any external SDKs or packages into your Ren'Py game.
+
+Google AI Studio offers a generous free tier for prototyping, and Gemini's native **Structured Outputs** (`responseMimeType: "application/json"` paired with a `responseSchema`) guarantees the model returns valid JSON for your character's dialogue, expression, and affection changes.
+
+---
+
+### Step 1: Get Your API Key
+
+1. Go to [Google AI Studio](https://aistudio.google.com/) and sign in.
+2. Click **Get API key** in the left sidebar and create a key.
+3. Copy the key (keep it private; never commit it to public GitHub repos).
+
+---
+
+### Step 2: Update `script.rpy` for Google AI Studio
+
+Replace the `init python` block from the previous setup with this Gemini-specific code. It uses `gemini-4-hydrogen` (or you can swap in `gemini-3.8-flash` for lightweight speed) and enforces a strict JSON schema so the game never crashes from malformed text.
+
+```python
+init python:
+    import urllib.request
+    import urllib.error
+    import json
+
+    GEMINI_API_KEY = "YOUR_GOOGLE_AI_STUDIO_KEY"
+    # Fast, low-latency model ideal for real-time game dialogue
+    MODEL_ID = "gemini-4-hydrogen"
+    API_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL_ID}:generateContent?key={GEMINI_API_KEY}"
+
+    # Gemini uses "user" and "model" roles instead of "assistant"
+    chat_history = []
+
+    def get_ai_response(user_message, affection_score):
+        global chat_history
+
+        system_instruction = f"""
+        You are Hana, a shy but witty bookstore clerk in a dating sim.
+        Current affection toward player: {affection_score}/100.
+        Respond to the player in character (keep it under 2 sentences).
+        """
+
+        # Append the player's latest message to history
+        chat_history.append({
+            "role": "user",
+            "parts": [{"text": user_message}]
+        })
+
+        # Keep only the last 8 turns to save tokens and keep responses fast
+        recent_history = chat_history[-8:]
+
+        payload = {
+            "systemInstruction": {
+                "parts": [{"text": system_instruction}]
+            },
+            "contents": recent_history,
+            "generationConfig": {
+                "temperature": 0.8,
+                "responseMimeType": "application/json",
+                "responseSchema": {
+                    "type": "OBJECT",
+                    "properties": {
+                        "dialogue": {
+                            "type": "STRING",
+                            "description": "Hana's spoken response."
+                        },
+                        "affection_change": {
+                            "type": "INTEGER",
+                            "description": "Change in affection from -5 to 5."
+                        },
+                        "expression": {
+                            "type": "STRING",
+                            "enum": ["neutral", "happy", "blush", "annoyed"]
+                        }
+                    },
+                    "required": ["dialogue", "affection_change", "expression"]
+                }
+            }
+        }
+
+        req = urllib.request.Request(
+            API_URL,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"}
+        )
+
+        try:
+            with urllib.request.urlopen(req, timeout=10) as response:
+                result = json.loads(response.read().decode("utf-8"))
+                
+                # Extract the JSON text generated by Gemini
+                raw_json = result["candidates"][0]["content"]["parts"][0]["text"]
+                parsed_reply = json.loads(raw_json)
+
+                # Save Hana's spoken line back into conversation history as "model"
+                chat_history.append({
+                    "role": "model",
+                    "parts": [{"text": parsed_reply["dialogue"]}]
+                })
+
+                return parsed_reply
+
+        except Exception as e:
+            # Remove the failed user message so history stays alternating
+            if chat_history and chat_history[-1]["role"] == "user":
+                chat_history.pop()
+            return {
+                "dialogue": "(She seems lost in thought and didn't quite hear you.)",
+                "affection_change": 0,
+                "expression": "neutral"
+            }
+
+```
+
+---
+
+### Step 3: Your Ren'Py Dialogue Loop
+
+Your Ren'Py script (`label start:`) works identically with this function—no changes needed to how sprites or variables update:
+
+```renpy
+define h = Character("Hana")
+default hana_affection = 20
+
+label start:
+    scene bg bookstore
+    show hana neutral
+
+    h "Welcome to the shop. Looking for anything in particular?"
+
+    label chat_loop:
+        $ player_input = renpy.input("What do you say to Hana?", length=150).strip()
+
+        if player_input.lower() in ["bye", "goodbye", "leave"]:
+            jump end_chat
+
+        "Hana thinks for a moment..."
+
+        $ ai_data = get_ai_response(player_input, hana_affection)
+        $ hana_affection += ai_data["affection_change"]
+        $ expr = ai_data["expression"]
+
+        if expr == "happy":
+            show hana happy
+        elif expr == "blush":
+            show hana blush
+        elif expr == "annoyed":
+            show hana annoyed
+        else:
+            show hana neutral
+
+        $ reply = ai_data["dialogue"]
+        h "[reply]"
+
+        if hana_affection >= 50:
+            jump hana_confession_scene
+
+        jump chat_loop
+
+label end_chat:
+    h "See you around!"
+    return
+
+```
+
+### Pro-Tips for Google AI Studio in Ren'Py
+
+* **Prototype in the Web UI First:** Before pasting prompts into Ren'Py, open Google AI Studio's **Chat** playground, paste your `systemInstruction` into the **System instructions** box, turn on **Structured outputs** under Tools, and test how Hana reacts to flirty, rude, or weird player inputs.
+* **Safety Filters:** Dating sim banter can occasionally trigger default content filters. If requests get blocked, you can add a `"safetySettings"` array to the `payload` dictionary (e.g., setting `HARM_CATEGORY_SEXUALLY_EXPLICIT` or `HARM_CATEGORY_HARASSMENT` to `BLOCK_ONLY_HIGH`).
+* **Let Players Bring Their Own Key:** Provide a settings screen where players can enter their own key. Persistent data is local, but it is not encrypted against other users of that computer. For distribution, consider a backend proxy rather than shipping a developer-owned key.
+
+### Current Project Implementation
+
+The project now puts optional Gemini free-chat in `ai_dialogue.rpy`. Players open the in-game phone, set their own key, and can chat with characters they have met. The key is saved in local Ren'Py persistent data; it is not embedded in source code or sent in the URL. This is suitable for local testing, not a secure way to distribute a game with a developer-owned key.
+
+AI responses provide dialogue and an allowed sprite expression only. Ren'Py remains responsible for affection, inventory, and quest progression, so generated conversations cannot advance or break the scripted main story. Requests run on a worker thread, errors are shown in-game, conversation history is limited, and the prototype has a configurable daily message cap in `ai_dialogue.rpy`.
+
+Never put an API key in this file, in source code, or in a public build. If a key has been shared or committed, revoke it and create a replacement.
